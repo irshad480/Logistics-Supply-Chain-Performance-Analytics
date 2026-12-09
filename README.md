@@ -104,6 +104,10 @@ The Power BI semantic model uses a **star-schema design** with one order-line fa
 
 **8 model tables · 6 active, single-direction relationships · 86 DAX measures**
 
+<p align="center">
+  <img src="Assets/data-model.png" alt="LSCA star schema: Fact Lines, six dimensions, and the centralized DAX measures table" width="95%">
+</p>
+
 ## 📐 Key KPIs
 
 Full historical period, all markets and shipping modes:
