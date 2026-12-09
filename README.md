@@ -139,31 +139,6 @@ The final model contains **86 measures**, including core business KPIs, contextu
 | Dynamic insights | Highest-risk shipping mode, largest late-order volume, regional exposure, margin comparison |
 | Visual support | Display measures, outcome/service mix, conditional colors and six-month sparklines |
 
-### Selected DAX measures
-
-```dax
-Placed orders = DISTINCTCOUNT('Fact Lines'[OrderID])
-
-Eligible orders = [Late orders] + [Early orders] + [On-time orders]
-
-Late rate = DIVIDE([Late orders], [Eligible orders])
-
-Severe late orders =
-    CALCULATE([Late orders], KEEPFILTERS('Fact Lines'[DelayDays] >= 3))
-
-Late gross share = DIVIDE([Late gross sales], [Gross sales])
-
-Late margin = DIVIDE([Late profit], [Late net sales])
-```
-
-The model uses filter-context functions (`CALCULATE`, `KEEPFILTERS`, `ALLSELECTED`), distinct counting, iterator functions, safe division, ranking and dynamic text measures. Financial values remain numeric for aggregation and are formatted in USD.
-
-- [Complete DAX measure dictionary](Documentation/DAX_Dictionary.csv)
-- [Expected baseline KPI values](Documentation/Expected_KPIs.csv)
-- [DAX validation queries](Documentation/Validate_KPIs.dax)
-
----
-
 ## 📊 Power BI Dashboard
 
 | # | Dashboard page | Analytical focus |
