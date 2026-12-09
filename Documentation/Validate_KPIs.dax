@@ -1,0 +1,14 @@
+EVALUATE
+ROW("Placed orders", [Placed orders],
+"Order lines", [Order lines],
+"Eligible orders", [Eligible orders],
+"Late orders", [Late orders],
+"Early orders", [Early orders],
+"On-time orders", [On-time orders],
+"Cancelled orders", [Cancelled orders],
+"Late rate", [Late rate],
+"Mean late delay", [Mean late delay],
+"Gross sales", [Gross sales],
+"Net sales", [Net sales],
+"Recorded profit", [Recorded profit],
+"Late gross sales", [Late gross sales])
