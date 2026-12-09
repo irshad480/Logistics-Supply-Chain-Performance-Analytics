@@ -49,10 +49,13 @@ Inconsistent delivery performance makes it difficult to identify service failure
 | Distinct orders | 65,752 |
 | Eligible orders | 62,897 non-cancelled orders |
 | Data grain | Order-item level |
+| Repository extract | [`LSCA_Analytical_Data.csv`](Data/LSCA_Analytical_Data.csv) — 16 analytical fields |
 | Delivery outcomes | Late, early, on time, cancelled |
 | Financial currency | USD |
 
 Multiple order lines can share an Order ID. These records are retained to preserve product-level financial detail. The final year is incomplete and should not be compared with full years without adjustment.
+
+The repository includes a reduced, uncompressed analytical CSV with compact delivery-status labels and financial fields rounded to cents. All 180,519 lines are retained; the notebook normalizes status labels and reconciles rounding differences against the original full-precision model totals. See [dataset notes](Data/README.md) and [validation notebook](Python/LSCA_Data_Validation.ipynb).
 
 **Source citation:** Constante, F., Silva, F., & Pereira, A. (2019). *DataCo Smart Supply Chain for Big Data Analysis*. Mendeley Data, V5. DOI: 10.17632/8gx2fvg2k6.5.
 
@@ -138,6 +141,31 @@ The final model contains **86 measures**, including core business KPIs, contextu
 | Context and rankings | Period late rate, rate benchmark, top two regional exposure, volume share |
 | Dynamic insights | Highest-risk shipping mode, largest late-order volume, regional exposure, margin comparison |
 | Visual support | Display measures, outcome/service mix, conditional colors and six-month sparklines |
+
+### Selected DAX measures
+
+```dax
+Placed orders = DISTINCTCOUNT('Fact Lines'[OrderID])
+
+Eligible orders = [Late orders] + [Early orders] + [On-time orders]
+
+Late rate = DIVIDE([Late orders], [Eligible orders])
+
+Severe late orders =
+    CALCULATE([Late orders], KEEPFILTERS('Fact Lines'[DelayDays] >= 3))
+
+Late gross share = DIVIDE([Late gross sales], [Gross sales])
+
+Late margin = DIVIDE([Late profit], [Late net sales])
+```
+
+The model uses filter-context functions (`CALCULATE`, `KEEPFILTERS`, `ALLSELECTED`), distinct counting, iterator functions, safe division, ranking and dynamic text measures. Financial values remain numeric for aggregation and are formatted in USD.
+
+- [Complete DAX measure dictionary](Documentation/DAX_Dictionary.csv)
+- [Expected baseline KPI values](Documentation/Expected_KPIs.csv)
+- [DAX validation queries](Documentation/Validate_KPIs.dax)
+
+---
 
 ## 📊 Power BI Dashboard
 
@@ -232,14 +260,18 @@ Logistics-Supply-Chain-Performance-Analytics/
 │   ├── executive-overview.png
 │   ├── delivery-diagnostics.png
 │   ├── commercial-exposure.png
-│   └── action-center.png
+│   ├── action-center.png
+│   └── data-model.png
 ├── Data/
+│   ├── LSCA_Analytical_Data.csv
+│   └── README.md
 ├── Documentation/
 │   ├── DAX_Dictionary.csv
 │   ├── Expected_KPIs.csv
 │   └── Validate_KPIs.dax
 ├── PowerBI/
 ├── Python/
+│   └── LSCA_Data_Validation.ipynb
 └── README.md
 ```
 
